@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Măm Măm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="neon-title">
+            <a href="index.html">Quán Nhà Gạo</a>
+        </h1>
+    </header>
+
+    <div class="tab-container">
+        <button id="tab-gao" class="tab-button active">
+            🍚 Menu Gạo
+        </button>
+        <button id="tab-anvat" class="tab-button">
+            🍔 Đồ Ăn Vặt & Ăn Nhanh
+        </button>
+    </div>
+
+    <main class="tab-content-container">
+
+        <section id="section-gao" class="product-category active">
+            <h2>Gạo</h2>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/Khang%20D%C3%A2n.JPEG" alt="Gạo Khang Dân">
+                    <h2>Gạo Khang Dân</h2>
+                    <p class="price">15.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/Bao%20Thai.JPEG" alt="Gạo Bao Thai">
+                    <h2>Gạo Bao Thai</h2>
+                    <p class="price">18.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/D%E1%BA%BBo%20TE.JPEG" alt="Gạo Dẻo TE">
+                    <h2>Gạo Dẻo TE</h2>
+                    <p class="price">18.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/D%E1%BA%BBo%20J02.JPEG" alt="Gạo Dẻo J02">
+                    <h2>Gạo Dẻo J02</h2>
+                    <p class="price">20.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/N%E1%BA%BFp%20Th%C6%A1m.JPEG" alt="Gạo Nếp Thơm">
+                    <h2>Gạo Nếp Thơm</h2>
+                    <p class="price">30.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/N%E1%BA%BFp%20H%C3%A8o.JPEG" alt="Gạo Nếp Hèo">
+                    <h2>Gạo Nếp Hèo</h2>
+                    <p class="price">35.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://raw.githubusercontent.com/Khangok8386/start-dev/refs/heads/main/G%E1%BA%A1o%20Ch%C4%83n%20Nu%C3%B4i.JPEG" alt="Gạo Chăn Nuôi">
+                    <h2>Gạo Chăn Nuôi</h2>
+                    <p class="price">12.000đ /kg</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-anvat" class="product-category">
+            <h2>Đồ Ăn Nhanh</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="Bánh chuối chiên M">
+                    <h2>Bánh chuối chiên Size M</h2>
+                    <p class="price">7.000đ /cái</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="Bánh chuối chiên L">
+                    <h2>Bánh chuối chiên Size L</h2>
+                    <p class="price">10.000đ /cái</p>
+                    <button class="buy-button">Mua Ngay</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+
+    <div id="modal-overlay" class="hidden"></div>
+    
+    <div id="buy-modal" class="modal hidden">
+    <button class="close-button">&times;</button>
+    
+    <form id="order-form">
+    
+        <h3 id="modal-product-name">Tên Sản Phẩm</h3>
+        <p>Giá gốc: <span id="modal-product-price">0</span>đ</p>
+        
+        <hr>
+        
+        <div class="quantity-section">
+            <label for="modal-quantity">Chọn số lượng:</label>
+            <input type="number" id="modal-quantity" value="1" min="1">
+        </div>
+        
+        <ul id="extra-items-list"></ul>
+        
+        <p class="subtotal">
+        Tổng tiền hàng: <span id="modal-subtotal">0</span>đ
+        </p>
+
+        <p class="service-fee">
+        Phí giao hàng: <span id="modal-service-fee">2.000</span>đ
+        </p>
+
+        <h4 class="total-price">
+        Thành Tiền: <span id="modal-total-price">0</span>đ
+        </h4>
+
+        <div class="modal-actions">
+            <button id="show-address-btn" class="modal-button" type="button">Nhập địa chỉ nhận hàng</button>
+            <button id="show-upsell-btn" class="modal-button" type="button">Mua thêm gạo khác</button>
+        </div>
+
+        <div id="upsell-section" class="hidden">
+            <h5>Gạo các loại (mua thêm):</h5>
+            <div class="upsell-item" data-name="Gạo Khang Dân" data-price="15000">
+                <span>Gạo Khang Dân (15.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Bao Thai" data-price="18000">
+                <span>Gạo Bao Thai (18.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Dẻo TE" data-price="18000">
+                <span>Gạo Dẻo TE (18.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Dẻo J02" data-price="20000">
+                <span>Gạo Dẻo J02 (20.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Nếp Thơm" data-price="30000">
+                <span>Gạo Nếp Thơm (30.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Nếp Hèo" data-price="35000">
+                <span>Gạo Nếp Hèo (35.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+            <div class="upsell-item" data-name="Gạo Chăn Nuôi" data-price="12000">
+                <span>Gạo Chăn Nuôi (12.000đ)</span>
+                <button class="add-upsell-btn">+</button>
+            </div>
+        </div>
+
+        <div id="address-section" class="hidden">
+            <p class="address-note">Lưu ý: Shop chỉ hỗ trợ giao hàng khu vực Tràng Xá bán kính 10km <br> Và mỗi đơn giao hàng tận nơi + thêm 2.000đ ạ</p>
+            
+            <input type="text" id="modal-name" placeholder="Tên người nhận" required>
+            <input type="tel" id="modal-phone" placeholder="Số điện thoại người nhận" required>
+            <textarea id="modal-address" placeholder="Địa chỉ nhận hàng (số nhà, tên đường, phường/xã, quận/huyện...)" rows="3" required></textarea>
+        </div>
+        
+        <button id="confirm-order-btn" class="modal-button primary-button">Xác nhận đặt hàng</button>
+    
+    </div> <div id="image-modal-overlay" class="hidden"></div>
+    
+    <div id="image-modal" class="image-modal-content hidden">
+        <button id="close-image-modal" class="close-button">&times;</button>
+        <img id="modal-image-content" src="" alt="Ảnh sản phẩm phóng to">
+    </div>
+
+</body>
+</html>

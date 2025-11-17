@@ -1,0 +1,454 @@
+/* --- PHẦN CHUNG & H1 NEON (Giữ nguyên) --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+header {
+    background-color: #1a1a1a;
+    padding: 30px 20px;
+    text-align: center;
+}
+.neon-title a {
+    font-size: 3.5rem; font-weight: bold; color: #fff;
+    text-decoration: none;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #40ff5a, 0 0 30px #40ff5a, 0 0 40px #40ff5a;
+    animation: float-neon 6s ease-in-out infinite;
+}
+@keyframes float-neon {
+    0%, 100% { transform: translateY(0); text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #40ff5a; }
+    50% { transform: translateY(-10px); text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #40ff5a, 0 0 40px #40ff5a; }
+}
+
+/* --- (MỚI) CSS CHO PHẦN TABS --- */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0 20px;
+}
+
+.tab-button {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: #555;
+    /* Gạch chân (ẩn) mặc định */
+    border-bottom: 4px solid transparent; 
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+/* Đây là trạng thái KHI ĐANG CHỌN (giống ảnh của bạn) */
+.tab-button.active {
+    color: #000;
+    border-bottom: 4px solid #4CAF50; /* Gạch chân xanh lá */
+}
+
+.tab-button:hover {
+    color: #000;
+}
+
+
+/* --- (CẬP NHẬT) CSS CHO NỘI DUNG TABS --- */
+main {
+    padding: 40px 0;
+}
+
+/* Tiêu đề bên trong mục (Gạo Các Loại, Đồ Ăn Nhanh) */
+.product-category h2 {
+    font-size: 2.2rem;
+    color: #333;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+/* Mặc định, ẩn các mục sản phẩm đi */
+.product-category {
+    display: none; 
+}
+
+/* Chỉ hiển thị mục nào có class "active" */
+.product-category.active {
+    display: block; 
+}
+
+
+/* --- (CẬP NHẬT) CSS LƯỚI SẢN PHẨM TỰ XUỐNG HÀNG --- */
+
+.product-grid {
+    display: flex;
+    /* Đây là thuộc tính quan trọng nhất để tự xuống hàng */
+    flex-wrap: wrap; 
+
+    justify-content: center; /* Căn giữa các sản phẩm trong hàng */
+    padding: 10px; /* Thêm đệm xung quanh lưới */
+
+    /* Khoảng cách tự động giữa các sản phẩm (cả ngang và dọc) */
+    gap: 25px; 
+}
+
+.product-card {
+    /* Bỏ 'flex: 0 0 280px' và 'margin-right' cũ */
+    width: 280px; /* Kích thước cố định của mỗi thẻ */
+
+    /* Các thuộc tính còn lại giữ nguyên để giữ giao diện thẻ */
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h2 {
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+.product-card .price {
+    font-size: 1.2rem;
+    color: #e63946;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.buy-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+    background-color: #45a049;
+}
+.product-card:hover { transform: translateY(-8px); }
+.product-card img {
+    width: 100%; height: 180px; object-fit: cover;
+    border-radius: 8px; margin-bottom: 15px;
+}
+.product-card h2 { font-size: 1.4rem; margin: 10px 0; }
+.product-card .price {
+    font-size: 1.2rem; color: #e63946;
+    font-weight: bold; margin-bottom: 20px;
+}
+.buy-button {
+    background-color: #4CAF50; color: white; border: none;
+    padding: 12px 25px; font-size: 1rem; font-weight: bold;
+    border-radius: 5px; cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.buy-button:hover { background-color: #45a049; }
+/* --- (MỚI) CSS CHO MODAL ĐẶT HÀNG --- */
+
+/* Lớp tiện ích để ẩn/hiện phần tử */
+.hidden {
+    display: none !important; 
+}
+
+/* Lớp nền mờ phía sau */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+}
+
+/* Khung Modal chính */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    padding: 25px 30px;
+    width: 90%;
+    max-width: 500px; /* Giới hạn chiều rộng tối đa */
+    z-index: 101;
+    max-height: 90vh;  /* Giới hạn chiều cao tối đa bằng 90% chiều cao màn hình */
+    overflow-y: auto;  /* Tự động thêm thanh cuộn dọc khi nội dung bị tràn */
+}
+
+/* Nút đóng (X) */
+.modal .close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    color: #aaa;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.modal .close-button:hover {
+    color: #333;
+}
+
+/* Tên sản phẩm trong Modal */
+.modal h3 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+/* Ô nhập số lượng */
+.quantity-section {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quantity-section label {
+    font-size: 1.1rem;
+}
+.quantity-section input[type="number"] {
+    width: 70px;
+    padding: 8px;
+    font-size: 1.1rem;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Tổng tiền */
+.modal .total-price {
+    font-size: 1.5rem;
+    color: #e63946; /* Màu đỏ */
+}
+
+/* Các ô nhập địa chỉ, SĐT */
+#address-section input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+#address-section textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px; /* Giảm margin-top để nó nằm gần lưu ý */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+/* Các nút bấm trong Modal */
+.modal-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+.modal-button:hover {
+    background-color: #ddd;
+}
+
+/* Nút xác nhận màu xanh */
+.modal-button.primary-button {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+.modal-button.primary-button:hover {
+    background-color: #45a049;
+}
+/* --- (MỚI) CSS CHO MODAL XEM ẢNH --- */
+
+/* Thêm con trỏ (pointer) khi di chuột vào ảnh sản phẩm */
+.product-card img {
+    cursor: pointer;
+    /* (Các thuộc tính cũ của img giữ nguyên) */
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+/* Lớp nền mờ cho modal ảnh (giống modal cũ) */
+#image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Làm mờ đậm hơn 1 chút */
+    z-index: 200; /* Phải cao hơn modal mua hàng */
+}
+
+/* Khung chứa ảnh */
+.image-modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 201;
+    background-color: transparent; /* Nền trong suốt */
+    max-width: 90vw; /* Chiều rộng tối đa 90% màn hình */
+    max-height: 90vh; /* Chiều cao tối đa 90% màn hình */
+}
+
+/* Ảnh được phóng to bên trong */
+#modal-image-content {
+    width: 100%;
+    height: 100%;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain; /* Đảm bảo ảnh luôn vừa vặn, không bị cắt */
+}
+
+/* Nút đóng (X) cho modal ảnh */
+#close-image-modal {
+    position: absolute;
+    top: -15px; /* Đặt nút đóng hơi ra ngoài ảnh */
+    right: -10px;
+    font-size: 2.5rem;
+    color: #fff; /* Màu trắng cho dễ nhìn */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-shadow: 0 0 5px #000; /* Thêm bóng mờ để nút nổi bật */
+}
+/* --- (MỚI) CSS CHO LƯU Ý ĐỊA CHỈ --- */
+.address-note {
+    font-size: 1rem;
+    font-style: bold italic;
+    color: #be1717;
+    margin-top: 15px; /* Khoảng cách với ô SĐT */
+    margin-bottom: 0; /* Xóa khoảng cách dưới mặc định của <p> */
+}
+/* --- (MỚI) CSS CHO PHÍ DỊCH VỤ & MUA THÊM --- */
+
+/* Phí dịch vụ */
+.service-fee {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 0 0;
+}
+.service-fee span {
+    color: #e63946; /* Màu đỏ */
+}
+
+/* Danh sách các mục mua thêm (đã được cộng) */
+#extra-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+#extra-items-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Bọc các nút hành động (Nhập địa chỉ, Mua thêm) */
+.modal-actions {
+    display: flex;
+    gap: 10px; /* Khoảng cách giữa 2 nút */
+    width: 100%;
+}
+/* Làm cho 2 nút này chia đều không gian */
+.modal-actions .modal-button {
+    flex: 1; 
+}
+
+
+/* Phần upsell (mua thêm) */
+#upsell-section {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+#upsell-section h5 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+}
+
+/* Từng mục sản phẩm mua thêm */
+.upsell-item {
+    display: flex;
+    justify-content: space-between; /* Đẩy tên và nút ra 2 bên */
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.upsell-item span {
+    font-size: 1rem;
+}
+
+/* Nút dấu cộng (+) */
+.add-upsell-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* Làm nó hình tròn */
+    cursor: pointer;
+    line-height: 30px; /* Căn giữa dấu + */
+}
+.add-upsell-btn:hover {
+    background-color: #218838;
+}
+/* --- (MỚI) CSS CHO TỔNG TIỀN HÀNG (SUBTOTAL) --- */
+
+.subtotal {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 0 0;
+}
+.subtotal span {
+    color: #333;
+    font-weight: bold;
+}
+
+/* Sửa lại Phí giao hàng để giảm khoảng cách trên */
+.service-fee {
+    margin-top: 5px;
+}
